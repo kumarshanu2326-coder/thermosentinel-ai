@@ -4,7 +4,7 @@ import HeatMap from './components/HeatMap';
 import AgentChat from './components/AgentChat';
 import WorkerSafety from './components/WorkerSafety';
 import RoutePlanner from './components/RoutePlanner';
-import { AlertTriangle, ArrowRight, ExternalLink, X } from 'lucide-react';
+import { AlertTriangle, ArrowRight, X } from 'lucide-react';
 import axios from 'axios';
 
 export default function App() {
@@ -20,7 +20,7 @@ export default function App() {
       try {
         const res = await axios.post('/api/fortyguard/heat-intelligence', { location: selectedCity });
         setHeatData(res.data);
-        setShowAlert(true); // Reset alert banner when user changes city hub
+        setShowAlert(true);
       } catch (err) {
         console.error('Failed to load city heat data:', err);
       } finally {
@@ -35,7 +35,7 @@ export default function App() {
 
   const handleShiftProtocolClick = () => {
     setActiveTab('safety');
-    setShowAlert(false); // Auto-dismiss alert banner when switching to shift protocol tab
+    setShowAlert(false);
   };
 
   return (
@@ -84,7 +84,6 @@ export default function App() {
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
 
-              {/* Manual Dismiss Cross (X) Button */}
               <button
                 onClick={() => setShowAlert(false)}
                 className="p-1.5 hover:bg-white/10 text-slate-400 hover:text-white rounded-lg transition"
@@ -115,13 +114,8 @@ export default function App() {
             <span>FortyGuard 2m Street-Level Temperature Intelligence</span>
           </div>
 
-          <div className="flex items-center space-x-4">
-            <a href="https://docs-api.fortyguard.com/docs" target="_blank" rel="noreferrer" className="hover:text-cyan-400 flex items-center gap-1 transition">
-              API Documentation <ExternalLink className="w-3 h-3" />
-            </a>
-            <a href="https://dashboard.fortyguard.com" target="_blank" rel="noreferrer" className="hover:text-orange-400 flex items-center gap-1 transition">
-              FortyGuard Platform <ExternalLink className="w-3 h-3" />
-            </a>
+          <div className="text-slate-500">
+            FortyGuard Global AI Hackathon '26
           </div>
         </div>
       </footer>
