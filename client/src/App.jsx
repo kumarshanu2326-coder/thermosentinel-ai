@@ -111,11 +111,11 @@ export default function App() {
           <div className="flex items-center space-x-2">
             <span className="font-bold text-slate-200">ThermoSentinel AI</span>
             <span className="text-slate-600">•</span>
-            <span>FortyGuard 2m Street-Level Temperature Intelligence</span>
+            <span>Hyperlocal 2m Street-Level Thermal Intelligence</span>
           </div>
 
           <div className="text-slate-500">
-            FortyGuard Global AI Hackathon '26
+            © 2026 ThermoSentinel AI. All rights reserved.
           </div>
         </div>
       </footer>
