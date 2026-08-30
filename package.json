@@ -1,0 +1,32 @@
+{
+  "name": "thermosentinel-ai",
+  "version": "1.0.0",
+  "description": "ThermoSentinel AI - Autonomous Enterprise Heat Intelligence & Worker Safety Suite powered by FortyGuard Temperature API",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "server": "node server/index.js",
+    "client": "npm run dev --prefix client",
+    "build:client": "npm run build --prefix client",
+    "build": "npm run build:client",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "keywords": [
+    "fortyguard",
+    "climate-ai",
+    "agentic-ai",
+    "heat-intelligence",
+    "hackathon"
+  ],
+  "author": "ThermoSentinel Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "axios": "^1.7.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
